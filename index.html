@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a5b">
+  <meta name="description" content="考研成绩查询交互演示站，使用虚构模拟数据，非官方网站。">
+  <title>考研成绩查询演示系统｜非官方模拟数据</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M32 15 7 27l25 12 20-9.6V43h5V27L32 15Zm-15 20v8c0 4.4 6.7 8 15 8s15-3.6 15-8v-8L32 44 17 35Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#queryForm">跳到查询表单</a>
+
+  <div class="demo-bar">
+    <span class="dot" aria-hidden="true"></span>
+    非官方演示站点 · 所有考生信息与成绩均为虚构数据
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" fill="none">
+            <path d="M24 8 6 17l18 9 15-7.5V31h3V17L24 8Z" fill="currentColor"/>
+            <path d="M13 24.5V30c0 3.3 4.9 6 11 6s11-2.7 11-6v-5.5L24 30l-11-5.5Z" fill="currentColor" opacity=".72"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-kicker">SCORE QUERY DEMO</p>
+          <h1>考研成绩查询演示系统</h1>
+        </div>
+      </div>
+      <div class="header-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        演示环境随时可查
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="query-layout" id="queryView">
+      <section class="card query-card" aria-labelledby="queryTitle">
+        <div class="card-head">
+          <h2 id="queryTitle">成绩查询</h2>
+          <p>请输入演示考生信息，查看模拟成绩报告单。</p>
+        </div>
+
+        <form id="queryForm" novalidate>
+          <div class="field">
+            <label for="ticketNo">准考证号</label>
+            <input
+              id="ticketNo"
+              name="ticketNo"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="15"
+              placeholder="请输入 15 位准考证号"
+              aria-describedby="ticketHint">
+            <small id="ticketHint">可点击右侧“演示账号”自动填入</small>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="name">考生姓名</label>
+              <input id="name" name="name" type="text" autocomplete="off" maxlength="30" placeholder="请输入姓名">
+            </div>
+
+            <div class="field">
+              <label for="idLast6">身份证后六位</label>
+              <input
+                id="idLast6"
+                name="idLast6"
+                type="text"
+                autocomplete="off"
+                maxlength="6"
+                placeholder="含 X 请大写"
+                aria-describedby="idHint">
+              <small id="idHint">演示账号统一提供后六位</small>
+            </div>
+          </div>
+
+          <div class="field captcha-field">
+            <label for="captcha">安全校验（演示）</label>
+            <div class="captcha-row">
+              <input id="captcha" name="captcha" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="计算结果">
+              <button type="button" id="captchaQuestion" class="captcha-box" title="点击更换题目" aria-label="点击更换校验题"></button>
+              <button type="button" id="refreshCaptcha" class="icon-button" title="换一题" aria-label="更换校验题">↻</button>
+            </div>
+          </div>
+
+          <div id="formMessage" class="form-message" role="alert" aria-live="assertive" hidden></div>
+
+          <button type="submit" id="submitButton" class="button button-primary button-block">
+            <span class="button-label">立即查询</span>
+            <span class="spinner" aria-hidden="true" hidden></span>
+          </button>
+
+          <button type="button" id="fillDemoButton" class="button button-ghost button-block">填入第一个演示账号</button>
+
+          <p class="privacy-note">
+            本页面为纯前端演示，输入内容不会被上传或存储；请不要输入真实考生信息。
+          </p>
+        </form>
+      </section>
+
+      <aside class="side-column" aria-label="查询帮助与演示账号">
+        <section class="card info-card">
+          <div class="section-title-row">
+            <h2>查询须知</h2>
+            <span class="mini-tag">DEMO</span>
+          </div>
+          <ol class="notice-list">
+            <li>本站仅用于界面与交互演示，并非教育考试院或招生单位官方系统。</li>
+            <li>所有姓名、准考证号、分数和排名均为程序内置的虚构数据。</li>
+            <li>正式成绩、复核、排名及复试信息，请以报考单位官方通知为准。</li>
+            <li>演示校验题只用于模拟查询流程，不具备真实安全防护能力。</li>
+          </ol>
+        </section>
+
+        <section class="card demo-account-card">
+          <div class="section-title-row">
+            <h2>演示账号</h2>
+            <span class="mini-tag mini-tag-light">点击填入</span>
+          </div>
+          <p class="muted-text">点击下方账号，可自动填写准考证号、姓名和证件后六位。</p>
+          <div id="demoList" class="demo-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="resultView" class="result-view" tabindex="-1" hidden aria-labelledby="resultTitle">
+      <div class="card result-card">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">DEMO SCORE REPORT</p>
+            <h2 id="resultTitle">成绩查询结果</h2>
+            <p id="resultSubtitle" class="muted-text"></p>
+          </div>
+          <span class="result-badge">模拟数据</span>
+        </div>
+
+        <div id="resultContent"></div>
+
+        <div class="result-actions">
+          <button type="button" id="backButton" class="button button-secondary">返回重新查询</button>
+          <button type="button" id="printButton" class="button button-primary">打印 / 保存 PDF</button>
+        </div>
+      </div>
+
+      <section class="card info-card result-tip">
+        <h2>温馨提示</h2>
+        <p>如对成绩有疑问，实际场景中应按照报考单位公告的时间、入口和材料要求申请成绩复核。本演示页面不提供真实复核受理。</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>本网站为前端交互演示，与教育考试院、高校及招生单位无隶属、授权或背书关系。</p>
+      <p>请勿在本站输入真实身份证号、准考证号或其他个人信息。</p>
+    </div>
+  </footer>
+
+  <script src="./scores.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
